@@ -1,0 +1,73 @@
+html {
+  --s: 16px; /* control the size*/
+  --c1: #ffffff;
+  --c2: #5a8dc4;
+
+  --g: radial-gradient(
+    30% 50% at 30% 100%,
+    #0000 66%,
+    var(--c1) 67% 98%,
+    #0000
+  );
+  background:
+    var(--g),
+    var(--g) calc(5 * var(--s)) calc(3 * var(--s)),
+    repeating-linear-gradient(90deg, var(--c1) 0 10%, var(--c2) 0 50%);
+  background-size: calc(10 * var(--s)) calc(6 * var(--s));
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100svh;
+  font-size: larger;
+}
+
+.form-container {
+  width: 500px;
+  background-color: white;
+  padding: 40px;
+  border-radius: 12px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+form + p,
+form p {
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+input,
+button {
+  border-radius: 5px;
+  border: unset;
+  padding: 15px 30px;
+  font-size: larger;
+}
+button {
+  background-color: #5a8dc4;
+  font-weight: bold;
+  cursor: pointer;
+  color: white;
+}
+.error {
+  color: #f93535ff;
+}
+.escondido {
+  display: none;
+}
